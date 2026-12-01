@@ -31,6 +31,8 @@ const walk = (dir) =>
 const bundleFiles = walk(bundle).map((full) => relativePath(root, full).split(sep).join("/"));
 const requiredBundle = [
   "app/app.md",
+  "app/skills/works-operator/skill.json",
+  "app/skills/works-operator/SKILL.md",
   "app/workflows/document-draft.md",
   "app/screens/works/screens.json",
   "app/screens/works/runtime.js",
@@ -69,6 +71,55 @@ if (!/^## Draft text: \{\{title\}\}$/m.test(workflow)) fail("document-draft.md h
 if (!/^## Review draft text: \{\{title\}\}$/m.test(workflow)) fail("document-draft.md has no review step");
 if (/works\.(create|patch|trash|restore|request_review|review|export)/.test(workflow)) {
   fail("document-draft.md names a Works mutation");
+}
+
+// 3b. Operator skill: bundled manifest, frontmatter, size cap, and agent verb boundary.
+const operatorManifest = JSON.parse(read("app/skills/works-operator/skill.json"));
+if (operatorManifest.schema !== 1 || operatorManifest.name !== "works-operator") {
+  fail("works-operator/skill.json must declare schema 1 and name works-operator");
+}
+if (
+  !Array.isArray(operatorManifest.files) ||
+  !operatorManifest.files.includes("SKILL.md") ||
+  operatorManifest.files.some(
+    (entry) => typeof entry !== "string" || !existsSync(join(bundle, "skills/works-operator", entry)),
+  )
+) {
+  fail("works-operator/skill.json must list existing files including SKILL.md");
+}
+const operatorSkill = read("app/skills/works-operator/SKILL.md");
+if (Buffer.byteLength(operatorSkill, "utf8") > 32_768) {
+  fail("works-operator/SKILL.md exceeds 32 KiB limit");
+}
+const skillFrontmatter = operatorSkill.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+if (!skillFrontmatter) fail("works-operator/SKILL.md has no frontmatter");
+if (!/^name:\s*works-operator\s*$/m.test(skillFrontmatter[1])) {
+  fail("works-operator/SKILL.md name is not works-operator");
+}
+if (!/^description:\s*\S+/m.test(skillFrontmatter[1])) {
+  fail("works-operator/SKILL.md has no description");
+}
+for (const expectedVerb of [
+  "works.query",
+  "works.get",
+  "works.create",
+  "works.patch",
+  "works.import_attachment",
+  "works.import_file",
+  "works.export_file",
+  "canvas_open",
+]) {
+  if (!operatorSkill.includes(expectedVerb)) {
+    fail(`works-operator/SKILL.md does not document ${expectedVerb}`);
+  }
+}
+for (const disallowedVerb of ["works.review", "works.request_review", "works.export"]) {
+  const line = operatorSkill
+    .split(/\r?\n/)
+    .find((entry) => new RegExp(`\\b${disallowedVerb.replace(".", "\\.")}\\b`).test(entry));
+  if (!line || !/\bNever\b/i.test(line)) {
+    fail(`works-operator/SKILL.md must forbid ${disallowedVerb}`);
+  }
 }
 
 // 4. Screen: declares only host operations and matching asset digests.
