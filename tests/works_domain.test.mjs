@@ -24,6 +24,46 @@ test("host receipts parse; malformed receipts fail closed", () => {
   assert.equal(parseTrashed({ id: "plan", revision: 2, trashed: true }, "plan"), 2);
   assert.throws(() => parseExport({ id: "plan", revision: 3, format: "html", digest: "d" }, "plan", 2), MalformedReceipt);
   assert.equal(parseExport({ id: "plan", revision: 2, format: "html", digest: "d" }, "plan", 2).format, "html");
+  assert.deepEqual(
+    parseExport(
+      {
+        id: "plan",
+        revision: 2,
+        format: "docx",
+        digest: "sha256:abc",
+        wiki_path: "global/works/exports/plan/r2.docx",
+        filename: "plan.docx",
+        size_bytes: 2048,
+        download_url: "/api/artifacts/art_123/1",
+      },
+      "plan",
+      2,
+    ),
+    {
+      id: "plan",
+      revision: 2,
+      format: "docx",
+      digest: "sha256:abc",
+      wikiPath: "global/works/exports/plan/r2.docx",
+      filename: "plan.docx",
+      sizeBytes: 2048,
+      downloadUrl: "/api/artifacts/art_123/1",
+    },
+  );
+  assert.equal(
+    parseExport(
+      {
+        id: "plan",
+        revision: 2,
+        format: "docx",
+        digest: "sha256:abc",
+        download_url: "https://evil.test/steal",
+      },
+      "plan",
+      2,
+    ).downloadUrl,
+    undefined,
+  );
 });
 
 test("deck and sheet content follow the v0 grammar", () => {

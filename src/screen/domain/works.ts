@@ -73,6 +73,10 @@ export interface ExportReceipt {
   revision: number;
   format: string;
   digest: string;
+  wikiPath?: string;
+  filename?: string;
+  sizeBytes?: number;
+  downloadUrl?: string;
 }
 
 export class MalformedReceipt extends Error {
@@ -232,6 +236,26 @@ export function parseExport(raw: unknown, itemId: string, revision: number): Exp
   };
   if (receipt.id !== itemId || receipt.revision !== revision || !receipt.format || !receipt.digest) {
     return bad("export receipt target");
+  }
+  if (typeof raw.wiki_path === "string" && raw.wiki_path.trim()) {
+    receipt.wikiPath = raw.wiki_path.trim();
+  }
+  if (
+    typeof raw.filename === "string" &&
+    raw.filename.trim() &&
+    !raw.filename.includes("/") &&
+    !raw.filename.includes("\\")
+  ) {
+    receipt.filename = raw.filename.trim();
+  }
+  if (typeof raw.size_bytes === "number" && Number.isSafeInteger(raw.size_bytes) && raw.size_bytes >= 0) {
+    receipt.sizeBytes = raw.size_bytes;
+  }
+  if (
+    typeof raw.download_url === "string" &&
+    /^\/api\/artifacts\/[A-Za-z0-9._-]+\/[1-9]\d*$/.test(raw.download_url)
+  ) {
+    receipt.downloadUrl = raw.download_url;
   }
   return receipt;
 }
