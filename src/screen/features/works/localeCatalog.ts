@@ -90,6 +90,10 @@ export const messages = {
     en: "Export receipt: revision {n}, format {format}, digest {digest}.",
     "zh-TW": "匯出收據：第 {n} 版，格式 {format}，摘要 {digest}。",
   },
+  "notice.exported_file": {
+    en: "Exported revision {n} (.{format}) — saved to {path}.",
+    "zh-TW": "已匯出第 {n} 版（.{format}），已儲存至 {path}。",
+  },
 
   "stale.title": { en: "This item changed elsewhere.", "zh-TW": "此項目已在別處變更。" },
   "stale.body": {

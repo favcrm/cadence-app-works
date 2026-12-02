@@ -542,11 +542,17 @@ export function DetailView(props: DetailProps) {
                     const receipt = await exportSlot(scope, item);
                     setNotice({
                       tone: "ok",
-                      text: t("notice.exported", {
-                        n: receipt.revision,
-                        format: receipt.format,
-                        digest: receipt.digest,
-                      }),
+                      text: receipt.wikiPath
+                        ? t("notice.exported_file", {
+                            n: receipt.revision,
+                            format: receipt.format,
+                            path: receipt.wikiPath,
+                          })
+                        : t("notice.exported", {
+                            n: receipt.revision,
+                            format: receipt.format,
+                            digest: receipt.digest,
+                          }),
                     });
                   })
                 }
