@@ -1,7 +1,7 @@
 ---
 app: works
 title: Works
-version: '0.8.2'
+version: '0.8.3'
 summary: Create and edit revisioned docs, decks and sheets in your workspace.
 needs:
   connections: []
