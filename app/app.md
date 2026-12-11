@@ -2,7 +2,7 @@
 app: works
 title: Works
 version: '0.8.2'
-summary: Create and edit revisioned docs, decks and sheets in a hosted workspace.
+summary: Create and edit revisioned docs, decks and sheets in your workspace.
 needs:
   connections: []
   capabilities: {}
@@ -20,18 +20,39 @@ listing:
     - documents
   publisher:
     name: Cadence
-  about: Works keeps revisioned docs, decks and sheets in a hosted workspace. Create and edit rich docs with tables, formula-driven spreadsheets, and multi-slide decks; import and export PDF, DOCX, XLSX, PPTX, Markdown, CSV, and HTML; restore trashed items or earlier revisions; and submit deliverables straight to Documents.
+  about: Works keeps revisioned docs, decks and sheets in your workspace. Create and edit rich documents with tables, formula-driven spreadsheets, and multi-slide decks; import and export PDF, DOCX, XLSX, PPTX, Markdown, CSV, and HTML; restore trashed items or earlier versions; and submit deliverables straight to Workspace Documents.
   can:
-    - Browse and read docs, decks and sheets as a board member
-    - Create, edit, trash, restore and inspect revision history as a board owner
+    - Browse and read docs, decks and sheets as a workspace member
+    - Create, edit, trash, restore and inspect version history as a workspace owner
     - Import and export PDF, DOCX, XLSX, PPTX, Markdown, CSV, and HTML deliverables
-    - Submit finalized PDF or Office deliverables to the hosted Documents approval lifecycle
+    - Submit finalized PDF or Office deliverables to Workspace Documents for approval
   screenshots: []
   setup: []
   data:
     stores:
-      - Works docs, decks and sheets owned by the host, scoped to the installation's context.
+      - Docs, decks and sheets stored in your workspace, along with their version history.
     personal: true
+  i18n:
+    zh-HK:
+      title: Works 文件工作台
+      tagline: 於工作區建立及編輯備有版本紀錄的文件、簡報與試算表
+      summary: 在工作區內建立及編輯備有版本紀錄的文件、簡報與試算表，支援多種格式匯入匯出、還原舊版本及提交交付檔案。
+      about: Works 文件工作台在你的工作區內集中管理備有版本紀錄的文件、簡報與試算表。你可以建立及編輯含表格的富文本文件、支援公式計算的試算表以及多頁簡報；匯入與匯出 PDF、DOCX、XLSX、PPTX、Markdown、CSV 及 HTML 檔案；隨時從垃圾桶還原項目或回復較早版本；並將定稿交付檔案直接提交至工作區文件庫進行審批。
+      can:
+        - 以工作區成員身份瀏覽及閱讀文件、簡報與試算表
+        - 以工作區擁有人身份建立、編輯、移至垃圾桶、還原及查閱版本紀錄
+        - 匯入及匯出 PDF、DOCX、XLSX、PPTX、Markdown、CSV 及 HTML 檔案
+        - 將定稿的 PDF 或 Office 交付檔案直接提交至工作區文件庫審批
+    zh-TW:
+      title: Works 文件工作台
+      tagline: 在工作區建立與編輯具備版本紀錄的文件、簡報及試算表
+      summary: 在工作區內建立與編輯具備版本紀錄的文件、簡報及試算表，支援多種格式匯入匯出、還原舊版本與提交交付檔案。
+      about: Works 文件工作台在你的工作區內集中管理具備版本紀錄的文件、簡報及試算表。你可以建立與編輯含表格的富文本文件、支援公式運算的試算表以及多頁簡報；匯入與匯出 PDF、DOCX、XLSX、PPTX、Markdown、CSV 及 HTML 檔案；隨時從垃圾桶還原項目或回復先前版本；並將定稿交付檔案直接提交至工作區文件庫進行核准。
+      can:
+        - 以工作區成員身分瀏覽與閱讀文件、簡報及試算表
+        - 以工作區負責人身分建立、編輯、移至垃圾桶、還原及檢視版本紀錄
+        - 匯入與匯出 PDF、DOCX、XLSX、PPTX、Markdown、CSV 及 HTML 檔案
+        - 將定稿的 PDF 或 Office 交付檔案直接提交至工作區文件庫核准
 ---
 # Works
 
